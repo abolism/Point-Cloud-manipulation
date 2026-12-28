@@ -1,80 +1,28 @@
-# JawSentence-Former: 3D Dental Point Cloud Localization & Prediction
+# JawSentence-Former: Post-Orthodontic 3D Teeth Point Cloud Prediction
 
 **Author:** Abolfazl Eshagh Abianeh  
-**Affiliation:** M.Sc. Computer Science / AI, University of Stuttgart · B.Sc. Computer Engineering, Sharif University of Technology  
-**Links:** [Portfolio](https://abolism.github.io) · [GitHub](https://github.com/abolism) · [Email](mailto:eshagh.abolfazl@gmail.com)
+**Affiliation:** B.Sc. Thesis, Image Processing Lab, Sharif University of Technology (supervised by Prof. Shohreh Kasaei) · Current M.Sc. Computer Science (AI), University of Stuttgart  
+**Status:** Unpublished novel research (manuscript in preparation)  
+**Links:** [Website](https://abolism.github.io/) · [Selected Projects](https://abolism.github.io/projects.html) · [GitHub](https://github.com/abolism) · [Google Scholar](https://scholar.google.com/citations?view_op=list_works&hl=en&user=0tYk4XoAAAAJ)
 
----
+## Overview
+Accurate prediction of final 3D tooth positions and geometry after orthodontic treatment is slow and heavily expert-dependent in commercial CAD tools, while many prior learning-based approaches focus primarily on rigid transformation estimation.
 
-## Executive Summary
+This thesis introduces **JawSentence-Former**, a novel Transformer-based deep learning framework developed to predict post-orthodontic 3D dental outcomes directly from pre-treatment scans.
 
-**JawSentence-Former** is a 3D deep learning framework for dental point-cloud localization and orthodontic prediction, developed as my B.Sc. thesis at Sharif University of Technology.
+> **Unpublished Research & IP Notice:** Because the core modeling formulation and architecture are novel and currently being prepared for publication, detailed design choices, representation methods, and model implementation code are withheld from public release until publication. High-level problem framing and verified benchmark results are shared here; technical details can be discussed privately during interviews.
 
-By modeling dental arch geometry directly in 3D point-cloud space with sequence-aware attention, the framework reduces **mean 3D localization error (ADD) from 1.487 mm to 0.857 mm**—a **42% relative improvement** over the baseline.
+## Verified Benchmark Result
+Evaluated on the **Orthodontic Dataset** (Lei et al., 2023; 1,060 usable pre/post 3D scan pairs — standard split: 742 train / 106 validation / 212 test):
 
-| Metric | Baseline | JawSentence-Former | Improvement |
-| :--- | :---: | :---: | :---: |
-| **Mean 3D Localization Error (ADD)** | 1.487 mm | **0.857 mm** | **-42.4%** |
+| Method | Mean Localization Error — ADD (mm) ↓ | Relative Improvement |
+|---|---|---|
+| Prior Diffusion Baseline (TADPM, Lei et al., 2023) | 1.487 mm | — |
+| **JawSentence-Former (Ours)** | **0.857 mm** | **42.4% lower error** |
 
----
+*Metric note:* **ADD (Average Distance of Model Points)** measures the mean 3D Euclidean distance between predicted and ground-truth tooth point clouds (lower is better). Evaluated alongside PA-ADD, Chamfer Distance, and dental-arch Fréchet Distance.
 
-## Problem Statement
+## High-Level Stack
+Python · PyTorch · Transformers · 3D Point-Cloud Deep Learning · Open3D · Trimesh · NumPy · SciPy
 
-Accurate 3D localization and alignment of teeth from intraoral scans is critical for automated digital orthodontics and treatment planning. Standard point-cloud pipelines often struggle with:
-* Fine-grained geometric similarity between adjacent teeth.
-* Capturing global arch-level spatial dependencies alongside local surface geometry.
-* Maintaining sub-millimeter localization precision across diverse patient anatomies.
-
----
-
-## Key Contributions
-
-* **3D Point-Cloud Representation:** Designed an end-to-end deep learning pipeline operating directly on 3D dental point clouds without lossy voxelization.
-* **Sequence-Aware Geometric Modeling:** Leveraged transformer-based attention across ordered dental structures to jointly reason over local tooth geometry and global arch context.
-* **Rigorous 3D Evaluation:** Benchmarked localization accuracy using the Average Distance of Model Points (**ADD**) metric, verifying a **42% error reduction** ($1.487\text{ mm} \rightarrow 0.857\text{ mm}$).
-
----
-
-## Technical Stack
-
-* **Core:** Python, PyTorch
-* **3D Processing:** Point-Cloud Pipelines, Geometric Deep Learning, Transformer Architectures
-* **Evaluation:** Quantitative 3D Localization Metrics (ADD)
-
----
-
-## Repository Structure
-
-```text
-JawSentence-Former/
-├── configs/          # Training and evaluation configurations
-├── data/             # Point-cloud preprocessing and dataloaders
-├── models/           # JawSentence-Former architecture modules
-├── eval/             # ADD metric computation and benchmarking scripts
-└── README.md
-```
-
----
-
-## Quick Start
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/abolism/[REPO_NAME].git
-cd [REPO_NAME]
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Run evaluation
-python eval/evaluate_add.py --config configs/default.yaml
-```
-
-*(Note: Replace `[REPO_NAME]` and script paths with your exact repository paths before pushing.)*
-
----
-
-## Contact
-
-For research inquiries, collaboration, or technical questions:  
-**Abolfazl Eshagh Abianeh** — [eshagh.abolfazl@gmail.com](mailto:eshagh.abolfazl@gmail.com)
+*Data notice: Raw clinical dental scans are subject to dataset and patient privacy restrictions and are not redistributed in this repository.*
